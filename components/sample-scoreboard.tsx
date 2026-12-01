@@ -161,7 +161,7 @@ export function SampleScoreboard() {
           <section className="courtside-note"><div className="note-icon"><Ball /></div><span className="eyebrow">MORE THAN A SCORE.</span><h2>Stay for<br />the whole game.</h2><p>Follow your favorite matchups. Explore the details. Never lose track of the action.</p><button onClick={() => setTab('Favorites')}>Build your watchlist <Icon name="arrow" /></button><span className="note-decoration" aria-hidden="true">↗</span></section>
         </aside>
       </div>
-      <section className="demo-disclaimer"><span className="demo-icon">i</span><p><strong>A courtside preview, not a live feed.</strong> All games, scores, schedules, and standings on this page are fictional demo data. Sportmicro integration is preserved in the codebase for a future live-data connection.</p><span>BUILT FOR THE GAME</span></section>
+      <section className="demo-disclaimer"><span className="demo-icon">i</span><p><strong>A courtside preview, not a live feed.</strong> All games, scores, schedules, and standings on this page are fictional demo data. Explore the demo—no account or API key needed.</p><span>BUILT FOR THE GAME</span></section>
     </main>
     <footer className="site-footer"><a href="/" className="footer-brand"><Ball />courtside.</a><span>Independent demo. Not affiliated with the WNBA or its teams.</span><span>POWERED BY THE LOVE OF BASKETBALL <span className="footer-star">✳</span></span></footer>
     {selectedGame && <GameDetails game={selectedGame} onClose={() => setSelected(null)} />}
