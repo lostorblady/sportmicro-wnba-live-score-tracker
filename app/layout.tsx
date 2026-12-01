@@ -2,8 +2,8 @@ import './globals.css';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'WNBA Live Score Tracker with Sportmicro API',
-  description: 'Developer-focused WNBA live scores built with Next.js and Sportmicro.'
+  title: 'Courtside — WNBA Scoreboard',
+  description: 'Your courtside companion. Explore a sample WNBA scoreboard, follow matchups, and keep your favorites close.'
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
