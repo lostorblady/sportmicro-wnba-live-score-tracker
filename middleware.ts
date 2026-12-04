@@ -1,3 +1,5 @@
+import { NextResponse } from 'next/server';
+
 export function middleware() {
-  return new Response(null, { status: 200 });
+  return NextResponse.next();
 }

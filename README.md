@@ -7,6 +7,20 @@ Powered by Sportmicro.
 - Sportmicro: https://sportmicro.com
 - Documentation: https://docs.sportmicro.com/
 
+## Interactive sample page
+
+The home page opens **Courtside**, a standalone demo scoreboard that works without an API key. All displayed games, schedules, scores, and standings are fictional sample data, not actual WNBA results.
+
+- Filter games by status or search for a team.
+- Explore June 12, 2026 sample matchups with the date selector.
+- Star a matchup to keep it in Favorites across browser sessions when local storage is available.
+- Open Gamecast for quarter-by-quarter scoring or upcoming game information.
+- Turn on **Simulate scores** to add two points to the away team of each sample live game every five seconds. Turning it off pauses updates; refreshing resets scores.
+- Open Standings for the complete illustrative league table.
+- Use the header's light/dark toggle to change themes. It starts with your device preference and remembers an explicit choice in this browser when storage is available.
+
+The existing Sportmicro client and server-rendered `LiveScoreTracker` component remain available in the codebase. The sample page does not call the provider; adding an API key alone does not switch it to live data.
+
 ## Overview
 
 This repository demonstrates a clean integration boundary for the Sportmicro basketball API. The app currently reads three data sources:
@@ -36,8 +50,8 @@ No screenshot is included in this repository yet. The UI is styled and runnable 
 
 ## Prerequisites
 
-- Node.js 18 or newer
-- A Sportmicro API key
+- Node.js 24 or newer (including native TypeScript support for the test suite)
+- A Sportmicro API key only when using the provider-backed component
 
 ## Installation
 
