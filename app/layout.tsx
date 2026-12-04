@@ -8,7 +8,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `
+          (() => {
+            let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            try {
+              const saved = localStorage.getItem('courtside-theme');
+              if (saved === 'dark' || saved === 'light') theme = saved;
+            } catch {}
+            document.documentElement.dataset.theme = theme;
+          })();
+        ` }} />
+      </head>
       <body>{children}</body>
     </html>
   );

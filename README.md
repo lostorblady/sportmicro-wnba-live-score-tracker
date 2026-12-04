@@ -17,6 +17,7 @@ The home page opens **Courtside**, a standalone demo scoreboard that works witho
 - Open Gamecast for quarter-by-quarter scoring or upcoming game information.
 - Turn on **Simulate scores** to add two points to the away team of each sample live game every five seconds. Turning it off pauses updates; refreshing resets scores.
 - Open Standings for the complete illustrative league table.
+- Use the header's light/dark toggle to change themes. It starts with your device preference and remembers an explicit choice in this browser when storage is available.
 
 The existing Sportmicro client and server-rendered `LiveScoreTracker` component remain available in the codebase. The sample page does not call the provider; adding an API key alone does not switch it to live data.
 

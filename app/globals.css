@@ -21,4 +21,69 @@
 .feed-status>span:last-child{font-size:8px}
 .demo-disclaimer p{font-size:11px}
 @media(max-width:580px){.simulation-toggle{font-size:9px}.game-filters button{font-size:10px;padding-inline:6px}.search-box{max-width:93px}.search-box input{font-size:10px}.feed-status>span:last-child{font-size:7px}.demo-disclaimer p{font-size:10px}}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:22px}
+.theme-toggle{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:7px;font-size:11px;color:var(--ink);background:var(--paper)}
+.theme-toggle svg{width:17px;height:17px}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#101c1a;--ink:#e7eee5;--muted:#a3b2a6;--line:#30413a;--green:#8bbf9f}
+[data-theme="dark"] .site-header{background:#15231f}
+[data-theme="dark"] .intro,
+[data-theme="dark"] .simulation-toggle,
+[data-theme="dark"] .team-name>span,
+[data-theme="dark"] .team-record,
+[data-theme="dark"] .game-card-bottom>span,
+[data-theme="dark"] .feed-status,
+[data-theme="dark"] .standings-subtitle,
+[data-theme="dark"] .rank,
+[data-theme="dark"] .courtside-note p,
+[data-theme="dark"] .courtside-note .eyebrow,
+[data-theme="dark"] .demo-disclaimer p,
+[data-theme="dark"] .demo-disclaimer>span:last-child,
+[data-theme="dark"] .site-footer{color:var(--muted)}
+[data-theme="dark"] .sample-badge{background:#2b3022;border-color:#48513a;color:#d3d5b7}
+[data-theme="dark"] .nav-count,
+[data-theme="dark"] .small-count{background:#2c3d32;color:#b8c9ae}
+[data-theme="dark"] .date-strip,
+[data-theme="dark"] .game-card,
+[data-theme="dark"] .standings-panel,
+[data-theme="dark"] .full-standings{background:#192823;border-color:var(--line)}
+[data-theme="dark"] .game-card.live-card{border-top-color:#8fb19b}
+[data-theme="dark"] .date-item>span,
+[data-theme="dark"] .date-chevron,
+[data-theme="dark"] .game-filters button,
+[data-theme="dark"] .search-box,
+[data-theme="dark"] .search-box input::placeholder,
+[data-theme="dark"] .game-status,
+[data-theme="dark"] .game-status.upcoming,
+[data-theme="dark"] .team-score,
+[data-theme="dark"] .full-standings thead th{color:#a7b9a9}
+[data-theme="dark"] .date-item.selected{background:#b9d6b7;color:#14251c}
+[data-theme="dark"] .date-item.selected>span{color:#354f3b}
+[data-theme="dark"] .game-filters button.selected{background:#304a39;color:#e5efdb}
+[data-theme="dark"] .toggle-track{background:#526457}
+[data-theme="dark"] .is-on .toggle-track{background:#83b995}
+[data-theme="dark"] .game-status.live{color:#f5a578}
+[data-theme="dark"] .favorite-button{color:#a6b5a5}
+[data-theme="dark"] .favorite-button.saved{color:#f2ce72}
+[data-theme="dark"] .game-card-bottom,
+[data-theme="dark"] .standing-row,
+[data-theme="dark"] .full-standings td,
+[data-theme="dark"] .full-standings tbody th,
+[data-theme="dark"] .quarter-table th,
+[data-theme="dark"] .quarter-table td{border-color:var(--line)}
+[data-theme="dark"] .aside-heading>span{color:#b3c2a6;border-color:#4b5c42}
+[data-theme="dark"] .courtside-note,
+[data-theme="dark"] .upcoming-note,
+[data-theme="dark"] .quarter-table,
+[data-theme="dark"] .modal-close{background:#24392c}
+[data-theme="dark"] .note-icon{color:#b4c99e}
+[data-theme="dark"] .note-decoration{color:#344c37}
+[data-theme="dark"] .demo-disclaimer p strong,
+[data-theme="dark"] .footer-brand{color:#c3d5b9}
+[data-theme="dark"] .empty-state{background:#1a2b22;border-color:#4b6350}
+[data-theme="dark"] .winning{background:#2d4833;color:#b8dfac}
+[data-theme="dark"] .losing{background:#48332a;color:#f2bc9a}
+[data-theme="dark"] .cream-button{color:#172f2e}
+[data-theme="dark"] .dark-button{background:#c3d9b8;color:#14251c}
+@media(max-width:850px){.header-actions{gap:12px}}
+@media(max-width:580px){.header-actions{margin-left:0;gap:12px}.theme-toggle{padding:0 10px;font-size:10px;gap:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

@@ -42,13 +42,15 @@ function Ball({ className = '' }: { className?: string }) {
   return <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="currentColor" strokeWidth="2" /><path d="M4 24h40M24 4v40M10 10c17 1 27 11 28 28M38 10C21 11 11 21 10 38" stroke="currentColor" strokeWidth="2" /></svg>;
 }
 
-function Icon({ name }: { name: 'grid' | 'star' | 'arrow' | 'close' | 'search' }) {
+function Icon({ name }: { name: 'grid' | 'star' | 'arrow' | 'close' | 'search' | 'sun' | 'moon' }) {
   return <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {name === 'grid' && <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>}
     {name === 'star' && <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z" />}
     {name === 'arrow' && <path d="M5 12h14m-5-5 5 5-5 5" />}
     {name === 'close' && <path d="m6 6 12 12M6 18 18 6" />}
     {name === 'search' && <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></>}
+    {name === 'sun' && <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></>}
+    {name === 'moon' && <path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z" />}
   </svg>;
 }
 
@@ -86,6 +88,20 @@ export function SampleScoreboard() {
   const [simulating, setSimulating] = useState(false);
   const [updates, setUpdates] = useState(0);
   const [storageReady, setStorageReady] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    setDarkMode(document.documentElement.dataset.theme === 'dark');
+  }, []);
+
+  const toggleTheme = () => {
+    const nextDarkMode = !darkMode;
+    setDarkMode(nextDarkMode);
+    document.documentElement.dataset.theme = nextDarkMode ? 'dark' : 'light';
+    try {
+      localStorage.setItem('courtside-theme', nextDarkMode ? 'dark' : 'light');
+    } catch { /* The theme still changes when browser storage is unavailable. */ }
+  };
 
   useEffect(() => {
     try {
@@ -129,7 +145,13 @@ export function SampleScoreboard() {
     <header className="site-header">
       <a className="brand" href="/" aria-label="Courtside home"><span className="brand-ball"><Ball /></span>courtside<span className="brand-dot">.</span></a>
       <nav className="top-nav" aria-label="Main navigation">{['Scores', 'Standings', 'Favorites'].map(item => <button key={item} className={tab === item ? 'active' : ''} onClick={() => setTab(item)}>{item}{item === 'Favorites' && favorites.length > 0 && <span className="nav-count">{favorites.length}</span>}</button>)}</nav>
-      <div className="league-pill"><span /> WNBA <span className="league-season">2026 SEASON</span></div>
+      <div className="header-actions">
+        <div className="league-pill"><span /> WNBA <span className="league-season">2026 SEASON</span></div>
+        <button className="theme-toggle" onClick={toggleTheme} aria-label="Dark mode" aria-pressed={darkMode} title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}>
+          <Icon name={darkMode ? 'sun' : 'moon'} />
+          <span>{darkMode ? 'Light' : 'Dark'}</span>
+        </button>
+      </div>
     </header>
 
     <main className="main-shell">
