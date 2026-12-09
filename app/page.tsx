@@ -1,5 +1,5 @@
-import { LiveScoreTracker } from '@/components/live-score-tracker';
+import { SampleScoreboard } from '@/components/sample-scoreboard';
 
 export default function Page() {
-  return <LiveScoreTracker />;
+  return <SampleScoreboard />;
 }
